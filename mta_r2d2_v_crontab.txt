@@ -52,9 +52,6 @@ ENV_FLIGHT=/proj/sot/ska3/flight
 #
 1 0 * * * /data/mta4/www/Snapshot/snarcl.pl >> $HOME/Logs/RT/snarcl.cron 2>&1
 #
-#1 12 6 7  * cd /data/mta4/www/Snapshot; ./firedrill_google.pl    >> $HOME/Logs/firedrill_google.cron    2>&1
-#6 12 6 7  * cd /data/mta4/www/Snapshot; ./firedrill_majordomo.pl >> $HOME/Logs/firedrill_majordomo.cron 2>&1
-#12 12 6 7 * cd /data/mta4/www/Snapshot; ./firedrill_ipa.pl       >> $HOME/Logs/firedrill_ipa.cron       2>&1
 #
 #---- Check for New Tracelogs and Start Older SOH pages
 #
