@@ -1,4 +1,4 @@
-# Last Updated: 2026-06-05
+# Last Updated: 2026-12-01
 
 # Crontab Environment Variables
 SPACE_WEATHER=/data/mta4/Space_Weather
@@ -176,40 +176,16 @@ ENV_FLIGHT=/proj/sot/ska3/flight
 1 0 * * * /data/mta4/www/Snapshot/snarcl.pl >> $HOME/Logs/RT/snarcl.cron 2>&1
 2 0 * * * /data/mta4/www/Snapshot/BUOCC/snarcl.pl >> $HOME/Logs/RT/snarcl_buocc.cron 2>&1
 #
-#1 12 6 7  * cd /data/mta4/www/Snapshot; ./firedrill_google.pl    >> $HOME/Logs/firedrill_google.cron    2>&1
-#6 12 6 7  * cd /data/mta4/www/Snapshot; ./firedrill_majordomo.pl >> $HOME/Logs/firedrill_majordomo.cron 2>&1
-#12 12 6 7 * cd /data/mta4/www/Snapshot; ./firedrill_ipa.pl       >> $HOME/Logs/firedrill_ipa.cron       2>&1
 
-# Dec 8, 09:15-09:50am, @ipa, @cfa, occ (JasonA, 09:45), replan_alerts
-#15 9 8 12 * cd /data/mta4/www/Snapshot; ./firedrill_cfa_red.pl
-#20 9 8 12 * cd /data/mta4/www/Snapshot; ./firedrill_cfa_yellow.pl
-#25 9 8 12 * cd /data/mta4/www/Snapshot; ./firedrill_cfa_safemode.pl
-#30 9 8 12 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_red.pl
-#35 9 8 12 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_yellow.pl
-#40 9 8 12 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_safemode.pl
-#50 9 8 12 * cd /data/mta4/www/Snapshot; ./firedrill_replan_alerts.pl
-
-# May 3, 2024,  09:15-09:35, @ipa, occ_red_alert@ipa (Chris E, 09:30), replan 9:35
-#15 9 3 5 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_red.pl
-#20 9 3 5 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_yellow.pl
-#25 9 3 5 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_safemode.pl
-#35 9 3 5 * cd /data/mta4/www/Snapshot; ./firedrill_replan_alerts.pl
-
-# October 11, 2024,  01:30-1:40pm, @ipa
-#30 13 11 10 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_red_form.pl
-#35 13 11 10 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_yellow_form.pl
-#40 13 11 10 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_safemode_form.pl
-
-# Dec 12, 2025 09:15-09:50am, @cfa, @ipa, occ, replan_alerts
-#15 9 12 12 * cd /data/mta4/www/Snapshot; ./firedrill_cfa_red.pl
-#20 9 12 12 * cd /data/mta4/www/Snapshot; ./firedrill_cfa_yellow.pl
-#25 9 12 12 * cd /data/mta4/www/Snapshot; ./firedrill_cfa_safemode.pl
-#30 9 12 12 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_red.pl
-#35 9 12 12 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_yellow.pl
-#40 9 12 12 * cd /data/mta4/www/Snapshot; ./firedrill_ipa_safemode.pl
-#45 9 12 12 * cd /data/mta4/www/Snapshot; ./firedrill_occ_red.pl
-#50 9 12 12 * cd /data/mta4/www/Snapshot; ./firedrill_replan_alerts.pl
-
+#: Firedrills (Example) Dec 2, 2026 9:15 am - 9:50 am
+#15 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_red.pl
+#20 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_yellow.pl
+#25 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_safemode.pl
+#30 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_red.pl
+#35 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_yellow.pl
+#40 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_safemode.pl
+#45 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_occ_red.pl
+#50 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_replan_alerts.pl
 
 
 #
