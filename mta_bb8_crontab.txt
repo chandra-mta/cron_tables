@@ -2,7 +2,7 @@
 
 # Crontab Environment Variables
 ENV_FLIGHT=/proj/sot/ska3/flight
-DUMPS_PROCESS_ROOT=/data/mtaocc/Dumps
+DUMPS_PROCESS_ROOT=/data/mtaocc/dumps
 
 #: Dump file processing and alert monitor (tracelogs also used in OTG, DS rdb updates)
 32 */3 * * * ${ENV_FLIGHT}/bin/skare ${DUMPS_PROCESS_ROOT}/scripts/parse_dumps.sh >> ${HOME}/Logs/parse_dumps.cron 2>&1
