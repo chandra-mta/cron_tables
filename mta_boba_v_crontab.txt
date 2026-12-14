@@ -143,14 +143,7 @@ ENV_FLIGHT=/proj/sot/ska3/flight
 #--- TST related
 ###################################################################################
 #
-#22 2 * * *  /data/mta4/proj/rac/ops/ephem/TLE/get_tle.pl        >> $HOME/Logs/get_tle.cron 2>&1
-#21 3 * * *  /data/mta4/proj/rac/ops/ephem/ephem.pl              >> $HOME/Logs/ephem.cron   2>&1
-#41 3 * * 0  cd /data/mta4/proj/rac/ops/ephem/longterm; /data/mta4/proj/rac/ops/ephem/longterm/dephem.pl>> $HOME/Logs/dephem.cron  2>&1
 *  * * * *  /data/mta4/proj/rac/ops/ephem/gephem.pl             >> $HOME/Logs/gephem_linux.cron  2>&1
-#
-#2,7,12,17,22,27,32,37,42,47,52,57 * * * * /data/mta4/proj/rac/ops/GOES/get_go.pl    >> $HOME/Logs/get_go.cron 2>&1
-2,7,12,17,22,27,32,37,42,47,52,57 * * * * cd /data/mta4/proj/rac/ops/GOES/; ./get_goes_json.py >> $HOME/Logs/get_goes_json.cron 2>&1
-#2,7,12,17,22,27,32,37,42,47,52,57 * * * * /data/mta4/proj/rac/ops/GOES/I4/get_go.pl >> $HOME/Logs/get_go_i4.cron 2>&1
 #
 ##################################################################################
 #-- Older Space Weather                                                   ---
