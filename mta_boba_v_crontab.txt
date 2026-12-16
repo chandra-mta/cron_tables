@@ -143,14 +143,7 @@ ENV_FLIGHT=/proj/sot/ska3/flight
 #--- TST related
 ###################################################################################
 #
-#22 2 * * *  /data/mta4/proj/rac/ops/ephem/TLE/get_tle.pl        >> $HOME/Logs/get_tle.cron 2>&1
-#21 3 * * *  /data/mta4/proj/rac/ops/ephem/ephem.pl              >> $HOME/Logs/ephem.cron   2>&1
-#41 3 * * 0  cd /data/mta4/proj/rac/ops/ephem/longterm; /data/mta4/proj/rac/ops/ephem/longterm/dephem.pl>> $HOME/Logs/dephem.cron  2>&1
 *  * * * *  /data/mta4/proj/rac/ops/ephem/gephem.pl             >> $HOME/Logs/gephem_linux.cron  2>&1
-#
-#2,7,12,17,22,27,32,37,42,47,52,57 * * * * /data/mta4/proj/rac/ops/GOES/get_go.pl    >> $HOME/Logs/get_go.cron 2>&1
-2,7,12,17,22,27,32,37,42,47,52,57 * * * * cd /data/mta4/proj/rac/ops/GOES/; ./get_goes_json.py >> $HOME/Logs/get_goes_json.cron 2>&1
-#2,7,12,17,22,27,32,37,42,47,52,57 * * * * /data/mta4/proj/rac/ops/GOES/I4/get_go.pl >> $HOME/Logs/get_go_i4.cron 2>&1
 #
 ##################################################################################
 #-- Older Space Weather                                                   ---
@@ -177,15 +170,17 @@ ENV_FLIGHT=/proj/sot/ska3/flight
 2 0 * * * /data/mta4/www/Snapshot/BUOCC/snarcl.pl >> $HOME/Logs/RT/snarcl_buocc.cron 2>&1
 #
 
-#: Firedrills (Example) Dec 2, 2026 9:15 am - 9:50 am
-#15 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_red.pl
-#20 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_yellow.pl
-#25 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_safemode.pl
-#30 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_red.pl
-#35 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_yellow.pl
-#40 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_safemode.pl
-#45 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_occ_red.pl
-#50 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_replan_alerts.pl
+#: Firedrills (The first Friday of the month every two months)
+15 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_cfa_red.pl
+20 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_cfa_yellow.pl
+25 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_cfa_safemode.pl
+30 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_ipa_red.pl
+35 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_ipa_yellow.pl
+40 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_ipa_safemode.pl
+45 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_ipa_occ_red.pl
+50 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_cfa_replan_alerts.pl
+#: Firedrill reminder to sot_yellow_alert (runs every Monday; the script only sends during a firedrill week)
+0 10 * * 1 ${ENV_FLIGHT}/bin/skare /data/mta4/Script/firedrills/firedrill_reminder.py
 
 
 #
@@ -204,6 +199,11 @@ ENV_FLIGHT=/proj/sot/ska3/flight
 #
 3-59/5 * * * * ${ENV_FLIGHT}/bin/skare ${SPACE_WEATHER}/ACE/Scripts/ace.sh >> ${HOME}/Logs/ace_main_new.cron 2>&1
 4-59/5 * * * * cd ${SPACE_WEATHER}/ACE/Scripts; ${ENV_FLIGHT}/bin/skare python alert_ace.py -m flight >> ${HOME}/Logs/ace_main_new.cron 2>&1
+#
+#--- Solar-1 ---
+#
+* * * * * /usr/bin/flock -n /tmp/solar1.lock /usr/bin/timeout 50s ${ENV_FLIGHT}/bin/skare python ${SPACE_WEATHER}/Solar-1/solar1.py >> ${HOME}/Logs/solar1_log.cron 2>&1
+* * * * * /usr/bin/flock -n /tmp/solar1_alert.lock /usr/bin/timeout 50s ${ENV_FLIGHT}/bin/skare python ${SPACE_WEATHER}/Solar-1/solar1_alert.py >> ${HOME}/Logs/solar1_alert_log.cron 2>&1
 #
 #--- ACIS Rad ---
 #
