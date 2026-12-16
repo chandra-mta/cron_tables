@@ -1,4 +1,4 @@
-# Last Updated: 2026-12-14
+# Last Updated: 2026-12-16
 
 # Crontab Environment Variables
 SPACE_WEATHER=/data/mta4/Space_Weather
@@ -170,15 +170,17 @@ ENV_FLIGHT=/proj/sot/ska3/flight
 2 0 * * * /data/mta4/www/Snapshot/BUOCC/snarcl.pl >> $HOME/Logs/RT/snarcl_buocc.cron 2>&1
 #
 
-#: Firedrills (Example) Dec 2, 2026 9:15 am - 9:50 am
-#15 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_red.pl
-#20 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_yellow.pl
-#25 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_safemode.pl
-30 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_red.pl
-35 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_yellow.pl
-40 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_safemode.pl
-45 9 2 12 * /data/mta4/Script/firedrills/firedrill_ipa_occ_red.pl
-#50 9 2 12 * /data/mta4/Script/firedrills/firedrill_cfa_replan_alerts.pl
+#: Firedrills (The first Friday of the month every two months)
+15 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_cfa_red.pl
+20 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_cfa_yellow.pl
+25 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_cfa_safemode.pl
+30 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_ipa_red.pl
+35 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_ipa_yellow.pl
+40 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_ipa_safemode.pl
+45 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_ipa_occ_red.pl
+50 9 1-7 2,4,6,8,10,12 * [ "$(date +\%u)" -eq 5 ] && /data/mta4/Script/firedrills/firedrill_cfa_replan_alerts.pl
+#: Firedrill reminder to sot_yellow_alert (runs every Monday; the script only sends during a firedrill week)
+0 10 * * 1 ${ENV_FLIGHT}/bin/skare /data/mta4/Script/firedrills/firedrill_reminder.py
 
 
 #
